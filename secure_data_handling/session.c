@@ -10,8 +10,11 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 	if (!s)
 		return NULL;
 
-	s->id = (char *)id;
-
+s->id = strdup(id);
+if (!s->id) {
+free(s);
+return NULL;
+}
 	s->uid = uid;
 
 	if (data_len > 0) {
