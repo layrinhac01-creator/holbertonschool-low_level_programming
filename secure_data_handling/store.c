@@ -68,7 +68,6 @@ int store_delete(store_t *st, const char *id, session_t **out)
 	node_t *cur, *prev;
 
 	if (!st || !id) {
-session_destroy(s);
 		return 0;
 }
 
